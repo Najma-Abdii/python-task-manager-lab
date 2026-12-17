@@ -3,7 +3,7 @@ from datetime import datetime
 
 def validate_task_title(title):
     title = title.strip()
-    if not title:
+    if len(title) == 0:
         raise ValueError("Title cannot be empty.")
     return title
 

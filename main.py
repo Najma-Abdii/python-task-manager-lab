@@ -6,7 +6,7 @@ tasks = []
 
 def validate_task_title(title):
     title = title.strip()
-    if not title:
+    if len(title) == 0:
         raise ValueError("Title cannot be empty.")
     return title
 
@@ -60,10 +60,10 @@ def add_task(title, description, due_date):
 
 def mark_task_as_complete(index, task_list=None):
     task_list = tasks if task_list is None else task_list
-    if not isinstance(index, int) or index < 0 or index >= len(task_list):
+    if not isinstance(index, int) or index < 1 or index > len(task_list):
         print("Invalid task index!")
         return False
-    task_list[index]["completed"] = True
+    task_list[index - 1]["completed"] = True
     print("Task marked as complete!")
     return True
 
@@ -72,7 +72,7 @@ def view_pending_tasks(task_list=None):
     task_list = tasks if task_list is None else task_list
     pending = [task for task in task_list if not task.get("completed", False)]
     for index, task in enumerate(pending):
-        print(f"{index}. {task['title']} - {task['description']} (Due: {task['due_date']})")
+        print(f"{index + 1}. {task['title']} - {task['description']} (Due: {task['due_date']})")
     return pending
 
 
