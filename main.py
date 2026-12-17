@@ -12,7 +12,10 @@ def validate_task_title(title):
 
 
 def validate_task_description(description):
-    return description.strip()
+    description = description.strip()
+    if len(description) == 0:
+        raise ValueError("Description cannot be empty.")
+    return description
 
 
 def validate_due_date(due_date):
