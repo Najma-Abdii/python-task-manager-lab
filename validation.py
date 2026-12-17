@@ -1,10 +1,28 @@
 from datetime import datetime
 
+
 def validate_task_title(title):
-    None
-    
+    title = title.strip()
+    if not title:
+        raise ValueError("Title cannot be empty.")
+    return title
+
+
 def validate_task_description(description):
-    None    
-    
+    return description.strip()
+
+
 def validate_due_date(due_date):
-    None
+    if isinstance(due_date, datetime):
+        return due_date
+
+    if not isinstance(due_date, str) or not due_date.strip():
+        raise ValueError("Due date must be a valid date.")
+
+    due_date = due_date.strip()
+    try:
+        datetime.strptime(due_date, "%Y-%m-%d")
+    except ValueError:
+        raise ValueError("Due date must use YYYY-MM-DD format.")
+
+    return due_date
